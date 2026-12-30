@@ -15,15 +15,25 @@ Note: Mac's terminal treats new login shell by default
   * 20 - enviornment tinkering/setting up the package manager and installing packages
   * 30 - configuring UI tools intalled in level 20
 
-###Bashrc.d
-* Contains a collection of bash profile information
-* files in this directory are named in the format: "[level]-desictription].bash"
-  * 00 - directories, applies to all distros
-  * 10 - tinkering(Homebrew or loading custom scripts)  
-  * 50 - programming enviornments based off rbenv
-  * 80 - bash aliases
+### Shell.d, Bashrc.d and Zshrc.d
+Both bash and zsh are supported, and are set up to behave the same way.
+* `shell.d/*.sh` - shared by both shells: paths, exports, aliases and functions. Must work in bash 3.2 (the version macOS ships) and zsh
+* `bashrc.d/*.bash` - bash only: shell options, history, prompt and completion
+* `zshrc.d/*.zsh` - the zsh equivalents, plus key bindings that match bash's defaults
+* `shell.d` is loaded first, then the directory for the running shell
+* files in these directories are named in the format: "[level]-[description].[extension]"
+  * 00 - helper functions, has to go first
+  * 05 - options, history and prompt
+  * 10 - paths (Homebrew and custom scripts)
+  * 20 - colors, less and key bindings
+  * 50 - programming environments (nodenv, pyenv)
+  * 60 - completion
+  * 70 - exports
+  * 80 - aliases
   * 99 - a catch-all, has to go last situation
 
+### Machine-specific settings
+Settings that shouldn't be in this repo go in `~/.shellrc/local`, or in files in `~/.shellrc/local.d/`. Both shells read `local` and `local.d/*.sh`; `local.d/*.bash` and `local.d/*.zsh` are for one shell only.
 
 # Understanding what happens
 ## In Mac
@@ -38,13 +48,21 @@ fi
    2.
 
 # Installation
+To set up only the shell and vim config from a clone of this repo:
+```bash
+./link.sh -n   # show what would change
+./link.sh
+```
+It is safe to re-run, and moves anything it replaces to `~/.shellrc/backup/`. The clone has to stay where it is, as `~/.shellrc` links to it.
+
+To set up a whole new machine, including packages and macOS system settings:
 ```bash
 bash <( curl -fsSL  https://raw.githubusercontent.com/Juxtaposedwords/dotfiles/master/remote-setup.sh)
 ```
 My dotfiles should work on OSX and linux.  They're based on a fairly bare-bones Ubuntu setup, as that's what I spend most of my time inside.  On OSX, I use [brew](http://brew.sh), and as much of the GNU userland as possible.  I use Bash 4, Bash Completion 2, and GNU find.  These will be installed if you are on OSX.
 
 ### Structure
-The top-level directory in my home that contains my dotfiles is called `.shellrc`.  This directory contains the git repository itself and all of the necessary directories.  There can also be a local.d directory for machine-specific dotfiles.  Other directories are created as symlinks or copies as needed.
+The top-level directory in my home that contains my dotfiles is called `.shellrc`.  This directory contains the git repository itself and all of the necessary directories.  There can also be a `local.d` directory for machine-specific dotfiles.  Other directories are created as symlinks or copies as needed.
 
-My `.bashrc` and `.bash_profile` are **not**  symlinks, which is the only unusual part of my dotbot setup.
+My `.bashrc`, `.bash_profile` and `.zshrc` are **not** symlinks, which is the only unusual part of my dotbot setup. Installers like to append to them, and copies keep that out of the repo.
 

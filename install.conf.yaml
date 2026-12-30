@@ -2,9 +2,15 @@
 - shell:
     - mkdir -p ~/.shellrc
 - link:
+    ~/.shellrc/shell.d:
+        create: true
+        path: shell.d
     ~/.shellrc/bashrc.d: 
         create: true
         path: bashrc.d
+    ~/.shellrc/zshrc.d:
+        create: true
+        path: zshrc.d
     ~/.shellrc/bin:
         create: true
         path: bin

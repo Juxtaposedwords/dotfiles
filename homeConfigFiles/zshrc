@@ -1,0 +1,21 @@
+# ~/.zshrc: executed by zsh(1) for interactive shells.
+
+# Shared fragments first, then the zsh-only ones. (N) skips globs with no match.
+for file in "$HOME"/.shellrc/shell.d/*.sh(N) "$HOME"/.shellrc/zshrc.d/*.zsh(N); do
+  source "$file"
+done
+
+# Settings for this machine only, not kept in the repo.
+# local and local.d/*.sh are read by bash too.
+[ -f "$HOME/.shellrc/local" ] && source "$HOME/.shellrc/local"
+for file in "$HOME"/.shellrc/local.d/*.sh(N) "$HOME"/.shellrc/local.d/*.zsh(N); do
+  source "$file"
+done
+
+# Login shells only (bash does this in ~/.bash_profile)
+if [[ -o login ]]; then
+  for file in "$HOME"/.shellrc/login.d/*.sh(N); do
+    source "$file"
+  done
+fi
+unset file

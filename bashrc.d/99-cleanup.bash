@@ -1,4 +1,2 @@
-# Does some minor cleanup of our environment
-
-PATH=$(echo "$PATH" | awk -v RS=':' -v ORS=":" '!a[$1]++{if (NR > 1) printf ORS; printf $a[$1]}')
-# PATH=`echo $PATH | tr ':' '\n' | sort | uniq | tr '\n' ':'`
+# Drop duplicate PATH entries, keeping the first of each
+PATH=$(printf '%s' "$PATH" | awk -v RS=':' '!seen[$0]++ { printf "%s%s", (NR > 1 ? ":" : ""), $0 }')

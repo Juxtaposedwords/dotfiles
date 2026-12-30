@@ -9,7 +9,7 @@ mkdir -p $HOME/Dropbox
 mkdir -p $HOME/Google\ Drive
 mkdir -p $HOME/.shellrc
 cp -rn $HOME/.dotfiles/homeConfigFiles/.config $HOME/.config
-cp  $HOME/.dotfiles/homeConfigFiles/bashrc $HOME/.bashrc
-cp  $HOME/.dotfiles/homeConfigFiles/bash_profile $HOME/.bash_profile
+# Sets up ~/.shellrc, ~/.vimrc and the bash and zsh startup files
+bash $HOME/.dotfiles/link.sh
 cp -rn $HOME/.dotfiles/homeConfigFiles/.ssh $HOME/.ssh
 cp  $HOME/.dotfiles/homeConfigFiles/.gitconfig $HOME/.gitconfig

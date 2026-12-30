@@ -8,6 +8,5 @@ alias docker-last-container="docker ps -l -q"
 alias docker-ip="docker inspect --format '{{ .NetworkSettings.IPAddress }}'"
 
 function docker-enter {
-  docker exec -i -t $1 /bin/bash
+  docker exec -i -t "$1" /bin/bash
 }
-complete -F __docker_containers_running docker-enter
