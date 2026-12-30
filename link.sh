@@ -30,23 +30,12 @@ link() {
   run ln -s "$REPO/$1" "$2"
 }
 
-# copy <path in repo> <destination>
-copy() {
-  [ ! -L "$2" ] && cmp -s "$REPO/$1" "$2" && return
-  backup "$2"
-  echo "copy    $2"
-  run cp "$REPO/$1" "$2"
-}
-
 run mkdir -p "$HOME/.shellrc"
 link shell.d  "$HOME/.shellrc/shell.d"
 link bashrc.d "$HOME/.shellrc/bashrc.d"
 link zshrc.d  "$HOME/.shellrc/zshrc.d"
 link bin      "$HOME/.shellrc/bin"
 link homeConfigFiles/vimrc "$HOME/.vimrc"
-
-# Copies, not links: installers like to append to these, and that shouldn't
-# end up in the repo.
-copy homeConfigFiles/bashrc       "$HOME/.bashrc"
-copy homeConfigFiles/bash_profile "$HOME/.bash_profile"
-copy homeConfigFiles/zshrc        "$HOME/.zshrc"
+link homeConfigFiles/bashrc       "$HOME/.bashrc"
+link homeConfigFiles/bash_profile "$HOME/.bash_profile"
+link homeConfigFiles/zshrc        "$HOME/.zshrc"

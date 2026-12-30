@@ -64,5 +64,5 @@ My dotfiles should work on OSX and linux.  They're based on a fairly bare-bones 
 ### Structure
 The top-level directory in my home that contains my dotfiles is called `.shellrc`.  This directory contains the git repository itself and all of the necessary directories.  There can also be a `local.d` directory for machine-specific dotfiles.  Other directories are created as symlinks or copies as needed.
 
-My `.bashrc`, `.bash_profile` and `.zshrc` are **not** symlinks, which is the only unusual part of my dotbot setup. Installers like to append to them, and copies keep that out of the repo.
+My `.bashrc`, `.bash_profile` and `.zshrc` are symlinks too. Installers like to append to them, so check `git diff` after installing something, and move anything specific to one machine to `~/.shellrc/local`.
 

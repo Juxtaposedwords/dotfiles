@@ -17,3 +17,12 @@
     ~/.vimrc: 
         create: true
         path: homeConfigFiles/vimrc
+    ~/.bashrc:
+        create: true
+        path: homeConfigFiles/bashrc
+    ~/.bash_profile:
+        create: true
+        path: homeConfigFiles/bash_profile
+    ~/.zshrc:
+        create: true
+        path: homeConfigFiles/zshrc
